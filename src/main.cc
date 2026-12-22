@@ -18,37 +18,57 @@ struct Income {
   int amount;
 };
 
+Date ReadDate(istream& input) {
+  Date date;
+  char dot = '.';
+  input >> date.year >> dot >> date.month >> dot >> date.day;
+  return date;
+}
+
+string ReadQuotedString(istream& input) {
+  string text;
+  input >> quoted(text, '"', '\0');
+  return text;
+}
+
 Income ParseIncome(const string& line) {
   istringstream input(line);
   Income income;
-  char dot = '.';
-
   input >> income.type;
-  input >> income.date.year >> dot >> income.date.month >> dot >>
-      income.date.day;
-  input >> quoted(income.source, '"', '\0');
+  income.date = ReadDate(input);
+  income.source = ReadQuotedString(input);
   input >> income.amount;
-
   return income;
 }
 
-int main() {
+void PrintDate(ostream& output, const Date& date) {
+  output << setfill('0') << setw(4) << date.year << '.'
+         << setw(2) << date.month << '.' << setw(2) << date.day;
+}
+
+void PrintIncome(ostream& output, const Income& income) {
+  output << "Type:   " << income.type << '\n';
+  output << "Date:   ";
+  PrintDate(output, income.date);
+  output << '\n';
+  output << "Source: " << income.source << '\n';
+  output << "Amount: " << income.amount << "\n\n";
+}
+
+bool IsBlank(const string& line) {
+  return line.find_first_not_of(" \t\r") == string::npos;
+}
+
+void ProcessLines(istream& input, ostream& output) {
   string line;
-
-  while (getline(cin, line)) {
-    if (line.find_first_not_of(" \t\r") == string::npos) {
-      continue;
+  while (getline(input, line)) {
+    if (!IsBlank(line)) {
+      PrintIncome(output, ParseIncome(line));
     }
-
-    const Income income = ParseIncome(line);
-
-    cout << "Type:   " << income.type << '\n';
-    cout << "Date:   " << setfill('0') << setw(4)
-              << income.date.year << '.' << setw(2) << income.date.month
-              << '.' << setw(2) << income.date.day << '\n';
-    cout << "Source: " << income.source << '\n';
-    cout << "Amount: " << income.amount << "\n\n";
   }
+}
 
+int main() {
+  ProcessLines(cin, cout);
   return 0;
 }

@@ -1,0 +1,20 @@
+name: Income analysis
+on:
+  workflow_dispatch:
+  push:
+    paths: ['PR3/**', 'PR5/**']
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cppcheck doxygen binutils g++
+      - run: bash PR5/analyze.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: income-results
+          path: results/

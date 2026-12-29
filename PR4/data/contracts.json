@@ -1,0 +1,15 @@
+[
+  {
+    "id": "Д01",
+    "date": "2026-12-15",
+    "client": "К01",
+    "agent": "А01",
+    "branch": "Ф01",
+    "asset": "Автомобиль",
+    "risk": "Угон",
+    "rate": "Т01",
+    "amountKop": 50000000,
+    "rateBp": 200,
+    "commissionBp": 1000
+  }
+]
